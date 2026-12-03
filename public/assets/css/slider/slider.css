@@ -1,0 +1,131 @@
+.slider {
+    width: 300px;
+    max-width: 100%;
+    margin: 0 auto;
+    text-align: center;
+    overflow: hidden;
+}
+
+.slides>div {
+    scroll-snap-align: start;
+    flex-shrink: 0;
+    width: 300px;
+    max-width: 100%;
+    height: 300px;
+    margin-right: 50px;
+    overflow: hidden;
+    border-radius: 10px;
+    background: #eee;
+    transform-origin: center center;
+    transform: scale(1);
+    transition: transform 0.5s;
+    position: relative;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 100px;
+}
+
+.slides {
+    display: flex;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scroll-behavior: smooth;
+    overscroll-behavior-x: contain;
+    -webkit-overflow-scrolling: touch;
+    /*
+    scroll-snap-points-x: repeat(300px);
+    scroll-snap-type: mandatory;
+    */
+}
+
+.slides::-webkit-scrollbar {
+    width: 10px;
+    height: 10px;
+}
+
+.slides::-webkit-scrollbar-track {
+    background: transparent;
+}
+
+.slides::-webkit-scrollbar-thumb {
+    background: black;
+    border-radius: 10px;
+}
+
+.slides>div:target {
+    /*   transform: scale(0.8); */
+}
+
+.author-info {
+    background: rgba(0, 0, 0, 0.75);
+    color: white;
+    padding: 0.75rem;
+    text-align: center;
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    margin: 0;
+}
+
+.img_slide {
+    object-fit: cover;
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+}
+
+.author-info a {
+    color: white;
+}
+
+.slider>a {
+    display: inline-flex;
+    color: #2A3F54;
+    transition: background-color 0.2s, color 0.2s;
+    width: 1.5rem;
+    height: 1.5rem;
+    background: white;
+    text-decoration: none;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    margin: 0 0 0.5rem 0;
+    position: relative;
+}
+
+.slider>a:active {
+    top: 1px;
+}
+
+.slider>a:hover {
+    background: #e6e9ed;
+}
+
+/* Foto visible: antes se marcaba solo con :focus y el numero quedaba negro sobre negro. */
+.slider>a.active {
+    background: #2A3F54;
+    color: #fff;
+}
+
+.slider>a:focus-visible,
+.slides:focus-visible {
+    outline: 2px solid #1ABB9C;
+    outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .slides {
+        scroll-behavior: auto;
+    }
+}
+
+/* En pantallas pequenas el carrusel va debajo de los datos, con aire arriba. */
+@media (max-width: 575.98px) {
+    .slider {
+        margin-top: 1rem;
+    }
+}
